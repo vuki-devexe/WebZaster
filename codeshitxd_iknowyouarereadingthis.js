@@ -6,8 +6,6 @@ var Mods = BigInt(0);
 var Unbricked = BigInt(0);
 var Romdown = BigInt(0);
 
-var SuperUpgradeFinal = 20;
-
 var hasSDCard = 0;
 var hasTWRP = 0;
 var hasROMs = 0;
@@ -20,6 +18,49 @@ var costROMs = BigInt("125500");
 var costFasInt = BigInt("2255000");
 var costPhonePar = BigInt("3556410");
 
+the_fucking_score = localStorage.getItem("scr") ? BigInt(localStorage.getItem("scr")) : 0n;
+phones            = localStorage.getItem("phn") ? BigInt(localStorage.getItem("phn")) : 0n;
+Techzasters       = localStorage.getItem("cz")  ? BigInt(localStorage.getItem("cz"))  : 0n;
+Mods              = localStorage.getItem("mods")? BigInt(localStorage.getItem("mods")) : 0n;
+Unbricked         = localStorage.getItem("unb") ? BigInt(localStorage.getItem("unb")) : 0n;
+Romdown           = localStorage.getItem("rd")  ? BigInt(localStorage.getItem("rd"))  : 0n;
+
+var evilbinarynum = localStorage.getItem("upg") ? BigInt(localStorage.getItem("upg")) : 0n;
+
+hasSDCard   = Number((evilbinarynum >> 4n) & 1n);
+hasTWRP     = Number((evilbinarynum >> 3n) & 1n);
+hasROMs     = Number((evilbinarynum >> 2n) & 1n);
+hasFasInt   = Number((evilbinarynum >> 1n) & 1n);
+hasPhonePar = Number(evilbinarynum & 1n);
+
+(function loop() {
+  setTimeout(() => {
+    // Encoding from fuckyou to string
+	var evilbinarynum = (BigInt(hasSDCard) << 4n) | 
+                        (BigInt(hasTWRP)   << 3n) | 
+                        (BigInt(hasROMs)   << 2n) | 
+                        (BigInt(hasFasInt) << 1n) | 
+                        BigInt(hasPhonePar);
+
+    // 2. Save all BigInt game variables into localStorage
+    localStorage.setItem("scr", the_fucking_score.toString());
+    localStorage.setItem("phn", phones.toString());
+    localStorage.setItem("cz", Techzasters.toString());
+    localStorage.setItem("mods", Mods.toString());
+    localStorage.setItem("unb", Unbricked.toString());
+    localStorage.setItem("rd", Romdown.toString());
+    localStorage.setItem("upg", evilbinarynum.toString());
+
+    loop();
+  }, 3000);
+})();
+(function ClickZaster() {
+  setTimeout(() => {
+    the_fucking_score += Techzasters - BigInt(1) * BigInt(5) * Mods + Unbricked * Romdown;
+	changetextzasterNOW();
+    ClickZaster();
+  }, 750);
+})();
 //incrise the fucking score Zaster01
 function changetextzasterNOW() {
 	document.getElementById("score").innerHTML = the_fucking_score;
@@ -32,8 +73,9 @@ function changetextzasterNOW() {
 calcrice();
 changetextzasterNOW();
 document.getElementById("wonderwhothisguyishey?").addEventListener('click', function() {
-	the_fucking_score = the_fucking_score + (BigInt(1) + phones);
-	changetextzasterNOW()
+	
+	the_fucking_score = the_fucking_score + (BigInt(1) + phones * Romdown) * Mods + Unbricked;
+	changetextzasterNOW();
 });
 document.getElementById("set1").addEventListener('click', function() {
 	var a = document.getElementById("settings_page_2");
