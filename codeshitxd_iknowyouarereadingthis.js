@@ -56,7 +56,7 @@ hasPhonePar = Number(evilbinarynum & 1n);
 })();
 (function ClickZaster() {
   setTimeout(() => {
-    the_fucking_score += BigInt(1) + Techzasters + BigInt(5) * Mods + Unbricked * Romdown;
+    the_fucking_score += BigInt(Techzasters + (BigInt(5) * Mods + Unbricked * Romdown));
 	changetextzasterNOW();
     ClickZaster();
   }, 750);
@@ -72,11 +72,13 @@ function changetextzasterNOW() {
 }
 calcrice();
 changetextzasterNOW();
-document.getElementById("wonderwhothisguyishey?").addEventListener('click', function() {
+function nya() {
+//do/cument.getElementById("wonderwhothisguyishey?").addEventListener('click', function() {
 	
-	the_fucking_score = the_fucking_score + (BigInt(1) + phones * Romdown) * Mods + Unbricked;
+	the_fucking_score = the_fucking_score + BigInt(1) + (phones * Romdown) * ((Mods + Unbricked)+ BigInt(1));
 	changetextzasterNOW();
-});
+//});
+}
 document.getElementById("set1").addEventListener('click', function() {
 	var a = document.getElementById("settings_page_2");
 	if (a != null) {
