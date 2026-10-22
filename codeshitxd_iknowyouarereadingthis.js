@@ -56,7 +56,7 @@ hasPhonePar = Number(evilbinarynum & 1n);
 })();
 (function ClickZaster() {
   setTimeout(() => {
-    the_fucking_score += Techzasters - BigInt(1) * BigInt(5) * Mods + Unbricked * Romdown;
+    the_fucking_score += BigInt(1) + Techzasters + BigInt(5) * Mods + Unbricked * Romdown;
 	changetextzasterNOW();
     ClickZaster();
   }, 750);
