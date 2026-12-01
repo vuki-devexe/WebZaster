@@ -75,7 +75,7 @@ changetextzasterNOW();
 function nya() {
 //do/cument.getElementById("wonderwhothisguyishey?").addEventListener('click', function() {
 	
-	the_fucking_score = the_fucking_score + BigInt(1) + (phones * Romdown) * ((Mods + Unbricked)+ BigInt(1));
+	the_fucking_score = the_fucking_score + BigInt(1) + (phones * (Romdown + BigInt(1))) * ((Mods + Unbricked)+ BigInt(1));
 	changetextzasterNOW();
 //});
 }
